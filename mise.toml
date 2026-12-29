@@ -1,0 +1,22 @@
+[tools]
+go = "1.27"
+
+[tasks.play]
+description = "Run the game"
+run = "go run ./cmd/game"
+
+[tasks.build]
+description = "Build the game binary"
+run = "go build -o bin/slime-knight-adv ./cmd/game"
+
+[tasks.vet]
+description = "Run go vet across all packages"
+run = "go vet ./..."
+
+[tasks.test]
+description = "Run unit tests with race detector"
+run = "go test -race -v ./..."
+
+[tasks.check]
+description = "Run vet and unit tests"
+depends = ["vet", "test"]

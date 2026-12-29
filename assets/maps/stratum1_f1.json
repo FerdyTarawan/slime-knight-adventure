@@ -1,0 +1,58 @@
+{
+  "id": "stratum1_f1",
+  "name": "Overgrown Root-Caverns B1F",
+  "stratum": 1,
+  "width": 12,
+  "height": 12,
+  "theme": {
+    "fogColor": [18, 34, 30],
+    "fogMaxDist": 5.5,
+    "ambientTint": [235, 255, 245],
+    "defaultFloorTex": "moss_floor",
+    "defaultCeilingTex": "root_ceiling"
+  },
+  "playerStart": { "x": 1, "y": 1, "dir": "E" },
+  "tiles": [
+    "############",
+    "#...D......#",
+    "#.#.#.####.#",
+    "#.#.#......#",
+    "#.#.#..##..#",
+    "#.#.#..##..#",
+    "#...S......#",
+    "###.#..##..#",
+    "#...#......#",
+    "#.########.#",
+    "#........>.#",
+    "############"
+  ],
+  "tileLegend": {
+    "#": { "type": "wall", "wallTex": "moss_stone" },
+    ".": { "type": "floor" },
+    "D": { "type": "door", "wallTex": "wood_door" },
+    "S": { "type": "shortcut", "wallTex": "shortcut_wall", "oneWayDir": "W" },
+    ">": { "type": "stairs_down", "floorTex": "stairs_tile" }
+  },
+  "foes": [
+    {
+      "id": "foe_root_stalker_1",
+      "sprite": "foe_root_stalker",
+      "x": 6,
+      "y": 3,
+      "patrol": [
+        [6, 3],
+        [7, 3],
+        [8, 3],
+        [9, 3],
+        [9, 4],
+        [9, 5],
+        [9, 6],
+        [8, 6],
+        [7, 6],
+        [6, 6],
+        [6, 5],
+        [6, 4]
+      ]
+    }
+  ]
+}
