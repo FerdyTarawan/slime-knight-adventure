@@ -22,6 +22,30 @@ func GeneratePCM(id string) []byte {
 		return synthShortcutChime()
 	case "foe_alert":
 		return synthFOEAlert()
+	case "encounter":
+		return synthEncounter()
+	case "encounter_foe":
+		return synthEncounterFOE()
+	case "hit":
+		return synthHit()
+	case "weakness":
+		return synthWeakness()
+	case "break":
+		return synthBreak()
+	case "heal":
+		return synthHeal()
+	case "override":
+		return synthOverride()
+	case "flee":
+		return synthFlee()
+	case "victory":
+		return synthVictory()
+	case "defeat":
+		return synthDefeat()
+	case "ui_move":
+		return synthUIMove()
+	case "ui_select":
+		return synthUISelect()
 	default:
 		return nil
 	}
@@ -154,6 +178,103 @@ func synthFOEAlert() []byte {
 		phaseA += 2 * math.Pi * baseFreq / float64(SampleRate)
 		phaseB += 2 * math.Pi * (baseFreq * 1.498) / float64(SampleRate)
 		sig := (0.6*math.Sin(phaseA) + 0.4*math.Sin(phaseB)) * 0.34 * pulse
+		writeStereoFrame(buf, i, sig, sig)
+	}
+	return buf
+}
+
+func synthToneSweep(ms int, f0, f1, amp, decay float64, harmonic float64) []byte {
+	frames := SampleRate * ms / 1000
+	buf := newPCM(frames)
+	phase := 0.0
+	for i := 0; i < frames; i++ {
+		t := float64(i) / float64(frames)
+		freq := f0 + (f1-f0)*t
+		phase += 2 * math.Pi * freq / float64(SampleRate)
+		env := math.Min(1.0, t*22.0) * math.Exp(-t*decay)
+		sig := (math.Sin(phase) + harmonic*math.Sin(phase*2)) * amp * env
+		writeStereoFrame(buf, i, sig, sig)
+	}
+	return buf
+}
+
+func synthArpeggio(notes []float64, noteMS int, amp, decay float64) []byte {
+	noteFrames := SampleRate * noteMS / 1000
+	buf := newPCM(noteFrames * len(notes))
+	for n, freq := range notes {
+		start := n * noteFrames
+		phase := 0.0
+		for i := 0; i < noteFrames; i++ {
+			t := float64(i) / float64(noteFrames)
+			phase += 2 * math.Pi * freq / float64(SampleRate)
+			env := math.Min(1.0, t*18.0) * math.Exp(-t*decay)
+			sig := (math.Sin(phase) + 0.22*math.Sin(phase*2)) * amp * env
+			writeStereoFrame(buf, start+i, sig, sig)
+		}
+	}
+	return buf
+}
+
+func synthHit() []byte      { return synthToneSweep(95, 220, 75, 0.38, 7.0, 0.25) }
+func synthWeakness() []byte { return synthArpeggio([]float64{587.33, 880.0}, 70, 0.34, 4.5) }
+func synthBreak() []byte    { return synthArpeggio([]float64{440.0, 659.25, 1046.5}, 85, 0.36, 3.6) }
+func synthHeal() []byte     { return synthArpeggio([]float64{523.25, 659.25, 783.99}, 95, 0.24, 3.5) }
+func synthOverride() []byte { return synthArpeggio([]float64{392.0, 523.25, 659.25, 1046.5}, 95, 0.34, 2.8) }
+func synthFlee() []byte     { return synthToneSweep(180, 640, 200, 0.28, 3.5, 0.1) }
+func synthVictory() []byte  { return synthArpeggio([]float64{523.25, 659.25, 783.99, 1046.5}, 110, 0.30, 3.0) }
+func synthDefeat() []byte   { return synthArpeggio([]float64{293.66, 261.63, 220.0, 174.61}, 140, 0.30, 2.6) }
+func synthUIMove() []byte   { return synthToneSweep(36, 520, 620, 0.14, 9.0, 0.0) }
+func synthUISelect() []byte { return synthToneSweep(55, 620, 820, 0.18, 7.0, 0.1) }
+
+// synthEncounter creates a classic retro JRPG battle-start sting (~420ms rapid shimmer + rising sweep).
+func synthEncounter() []byte {
+	frames := SampleRate * 420 / 1000
+	buf := newPCM(frames)
+	notes := []float64{329.63, 392.0, 493.88, 659.25, 783.99, 987.77}
+	noteFrames := frames / len(notes)
+	phase := 0.0
+	sweepPhase := 0.0
+	for i := 0; i < frames; i++ {
+		t := float64(i) / float64(frames)
+		idx := i / noteFrames
+		if idx >= len(notes) {
+			idx = len(notes) - 1
+		}
+		lt := float64(i%noteFrames) / float64(noteFrames)
+		freq := notes[idx]
+		phase += 2 * math.Pi * freq / float64(SampleRate)
+
+		sweepFreq := 220 + 660*t*t
+		sweepPhase += 2 * math.Pi * sweepFreq / float64(SampleRate)
+
+		arpEnv := math.Min(1.0, lt*16.0) * math.Exp(-lt*2.6)
+		overallEnv := 1.0 - t*0.35
+		sig := (math.Sin(phase)*0.55*arpEnv + math.Sin(phase*2)*0.18*arpEnv + math.Sin(sweepPhase)*0.24*(1-t*0.5)) * 0.38 * overallEnv
+		writeStereoFrame(buf, i, sig, sig)
+	}
+	return buf
+}
+
+// synthEncounterFOE creates a deeper, ominous ambush sting (~480ms).
+func synthEncounterFOE() []byte {
+	frames := SampleRate * 480 / 1000
+	buf := newPCM(frames)
+	phaseA := 0.0
+	phaseB := 0.0
+	phaseHigh := 0.0
+	for i := 0; i < frames; i++ {
+		t := float64(i) / float64(frames)
+		base := 146.83 // D3
+		if t > 0.45 {
+			base = 138.59 // C#3 eerie drop
+		}
+		phaseA += 2 * math.Pi * base / float64(SampleRate)
+		phaseB += 2 * math.Pi * (base * 1.414) / float64(SampleRate) // tritone
+		phaseHigh += 2 * math.Pi * (base * 4.0) / float64(SampleRate)
+
+		pulse := 0.65 + 0.35*math.Sin(t*math.Pi*6.0)
+		env := math.Min(1.0, t*18.0) * (1.0 - t*0.45)
+		sig := (math.Sin(phaseA)*0.48 + math.Sin(phaseB)*0.34 + math.Sin(phaseHigh)*0.18*t) * 0.40 * pulse * env
 		writeStereoFrame(buf, i, sig, sig)
 	}
 	return buf

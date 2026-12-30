@@ -3,7 +3,11 @@ package audio
 import "testing"
 
 func TestGeneratePCM(t *testing.T) {
-	ids := []string{"step", "turn", "bump", "shortcut", "foe_alert"}
+	ids := []string{
+		"step", "turn", "bump", "shortcut", "foe_alert", "encounter", "encounter_foe",
+		"hit", "weakness", "break", "heal", "override",
+		"flee", "victory", "defeat", "ui_move", "ui_select",
+	}
 	for _, id := range ids {
 		pcm := GeneratePCM(id)
 		if len(pcm) == 0 {

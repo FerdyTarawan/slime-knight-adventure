@@ -246,3 +246,14 @@ func (f *Floor) StepFOEs() {
 		foe.Step(f)
 	}
 }
+
+// RemoveFOE removes the FOE matching id from the floor and reports whether one was removed.
+func (f *Floor) RemoveFOE(id string) bool {
+	for i, foe := range f.FOEs {
+		if foe.ID == id {
+			f.FOEs = append(f.FOEs[:i], f.FOEs[i+1:]...)
+			return true
+		}
+	}
+	return false
+}

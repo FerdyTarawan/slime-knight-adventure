@@ -154,7 +154,8 @@ The following core packages must have **zero `ebiten` imports** so simulation lo
 - `internal/events`
 - `internal/tween`
 - `internal/raycast`
-- *(M2+)* `internal/combat`, `internal/party`
+- `internal/combat`
+- `internal/party`
 
 ### Library Stack
 | Area | Choice | Notes |

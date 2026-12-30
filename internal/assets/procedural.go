@@ -40,6 +40,12 @@ func generateProcedural(id string) *Texture {
 		return genStairsTile()
 	case "foe_root_stalker":
 		return genFOERootStalker()
+	case "enemy_moss_sporeling":
+		return genEnemyMossSporeling()
+	case "enemy_gloom_mite":
+		return genEnemyGloomMite()
+	case "enemy_thorn_hopper":
+		return genEnemyThornHopper()
 	default:
 		return nil
 	}
@@ -267,4 +273,92 @@ func abs(v int) int {
 		return -v
 	}
 	return v
+}
+
+func genEnemyMossSporeling() *Texture {
+	t := NewTexture(texSize, texSize)
+	for y := 0; y < texSize; y++ {
+		for x := 0; x < texSize; x++ {
+			dx, dy := float64(x-16), float64(y-14)
+			capDist := math.Sqrt((dx/11.0)*(dx/11.0) + (dy/8.0)*(dy/8.0))
+			stem := y >= 18 && y <= 27 && abs(x-16) <= 5
+			if (capDist <= 1.0 && y <= 19) || stem {
+				n := (hash2D(x+17, y+9) % 12) - 6
+				if stem && !(capDist <= 1.0 && y <= 19) {
+					r, g, b := 178+n, 168+n, 134+n
+					if y == 21 && (x == 14 || x == 18) {
+						r, g, b = 34, 42, 36
+					}
+					t.Set(x, y, clampU8(r), clampU8(g), clampU8(b), 255)
+					continue
+				}
+				r, g, b := 56+n, 136+n, 82+n
+				if hash2D(x*3, y*5)%31 == 0 {
+					r, g, b = 158, 240, 176
+				}
+				if capDist > 0.85 {
+					r, g, b = 38, 92, 58
+				}
+				t.Set(x, y, clampU8(r), clampU8(g), clampU8(b), 255)
+			}
+		}
+	}
+	return t
+}
+
+func genEnemyGloomMite() *Texture {
+	t := NewTexture(texSize, texSize)
+	for y := 0; y < texSize; y++ {
+		for x := 0; x < texSize; x++ {
+			dx, dy := float64(x-16), float64(y-16)
+			bodyDist := math.Sqrt((dx/8.5)*(dx/8.5) + (dy/9.5)*(dy/9.5))
+			wingL := x >= 3 && x <= 9 && y >= 10 && y <= 20 && abs(y-15) <= (x-2)
+			wingR := x >= 23 && x <= 29 && y >= 10 && y <= 20 && abs(y-15) <= (30-x)
+			if bodyDist > 1.0 && !wingL && !wingR {
+				continue
+			}
+			n := (hash2D(x+3, y+21) % 14) - 7
+			if wingL || wingR {
+				t.Set(x, y, clampU8(86+n), clampU8(64+n), clampU8(138+n), 255)
+				continue
+			}
+			r, g, b := 44+n, 32+n, 72+n
+			if bodyDist > 0.82 {
+				r, g, b = 112, 82, 168
+			}
+			if (y == 14 || y == 15) && (x == 13 || x == 14 || x == 18 || x == 19) {
+				r, g, b = 250, 96, 152
+			}
+			t.Set(x, y, clampU8(r), clampU8(g), clampU8(b), 255)
+		}
+	}
+	return t
+}
+
+func genEnemyThornHopper() *Texture {
+	t := NewTexture(texSize, texSize)
+	for y := 0; y < texSize; y++ {
+		for x := 0; x < texSize; x++ {
+			dx, dy := float64(x-16), float64(y-18)
+			bodyDist := math.Sqrt((dx/9.0)*(dx/9.0) + (dy/7.5)*(dy/7.5))
+			earL := y >= 5 && y <= 13 && abs(x-(11+(y-5)/2)) <= 1
+			earR := y >= 5 && y <= 13 && abs(x-(21-(y-5)/2)) <= 1
+			if bodyDist > 1.0 && !earL && !earR {
+				continue
+			}
+			n := (hash2D(x+11, y+41) % 12) - 6
+			r, g, b := 124+n, 146+n, 58+n
+			if earL || earR {
+				r, g, b = 212+n, 186+n, 76+n
+			}
+			if bodyDist > 0.82 {
+				r, g, b = 78, 92, 34
+			}
+			if (y == 16 || y == 17) && (x == 12 || x == 13 || x == 19 || x == 20) {
+				r, g, b = 255, 232, 92
+			}
+			t.Set(x, y, clampU8(r), clampU8(g), clampU8(b), 255)
+		}
+	}
+	return t
 }

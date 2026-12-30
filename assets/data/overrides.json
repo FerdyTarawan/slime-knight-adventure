@@ -1,0 +1,28 @@
+[
+  {
+    "id": "luminous_lance",
+    "name": "Luminous Lance",
+    "category": "offensive",
+    "description": "Piercing Light strike on all foes (ignores resist).",
+    "target": "all_enemies",
+    "element": "light",
+    "power": 28,
+    "ignoresResist": true
+  },
+  {
+    "id": "aegis_protocol",
+    "name": "Aegis Protocol",
+    "category": "defensive",
+    "description": "Deploys a 24 HP barrier across the whole squad.",
+    "target": "all_allies",
+    "shieldAmount": 24
+  },
+  {
+    "id": "emergency_warp",
+    "name": "Emergency Warp",
+    "category": "utility",
+    "description": "Guaranteed escape from any battle, including FOEs.",
+    "target": "party",
+    "guaranteedFlee": true
+  }
+]

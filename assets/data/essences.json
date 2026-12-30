@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ember_core",
+    "name": "Ember Core",
+    "shortName": "Ember",
+    "description": "Warm core fragment. Resists Fire, weak to Ice, +2 MAG.",
+    "starter": true,
+    "bonusMAG": 2,
+    "affinities": {
+      "fire": "resist",
+      "ice": "weak"
+    }
+  },
+  {
+    "id": "frost_dew",
+    "name": "Frost Dew",
+    "shortName": "Frost",
+    "description": "Chilled crystal drop. Resists Ice, weak to Fire, +2 DEF.",
+    "starter": true,
+    "bonusDEF": 2,
+    "affinities": {
+      "ice": "resist",
+      "fire": "weak"
+    }
+  },
+  {
+    "id": "spark_gel",
+    "name": "Spark Gel",
+    "shortName": "Spark",
+    "description": "Crackling residue. Resists Lightning, weak to Chaos, +2 AGI.",
+    "starter": true,
+    "bonusAGI": 2,
+    "affinities": {
+      "lightning": "resist",
+      "chaos": "weak"
+    }
+  },
+  {
+    "id": "moss_shell",
+    "name": "Moss Shell",
+    "shortName": "Moss",
+    "description": "Dense bark-gel. Resists Physical, weak to Fire, +8 HP.",
+    "starter": false,
+    "bonusHP": 8,
+    "affinities": {
+      "physical": "resist",
+      "fire": "weak"
+    }
+  },
+  {
+    "id": "gloom_wisp",
+    "name": "Gloom Wisp",
+    "shortName": "Gloom",
+    "description": "Purified shadow mote. Resists Chaos, weak to Light, +3 MAG.",
+    "starter": false,
+    "bonusMAG": 3,
+    "affinities": {
+      "chaos": "resist",
+      "light": "weak"
+    }
+  },
+  {
+    "id": "stalker_heart",
+    "name": "Stalker Heart",
+    "shortName": "Stalker",
+    "description": "FOE core. Nulls Chaos, resists Physical, +4 ATK, +12 HP.",
+    "starter": false,
+    "bonusHP": 12,
+    "bonusATK": 4,
+    "affinities": {
+      "chaos": "null",
+      "physical": "resist",
+      "fire": "weak"
+    }
+  }
+]

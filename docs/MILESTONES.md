@@ -5,8 +5,8 @@ Living checklist of what's done and what's coming next for **Slime Knight Advent
 | Milestone | Focus | Status |
 | :--- | :--- | :--- |
 | **Milestone 1** | Exploration Prototype | Done |
-| **Milestone 2** | Combat & Slime Core Loop | Next |
-| **Milestone 3** | Slime Village Hub & Vertical Slice | Planned |
+| **Milestone 2** | Combat & Slime Core Loop | Done |
+| **Milestone 3** | Slime Village Hub & Vertical Slice | Next |
 | **Milestone 4+** | Art, Audio & Full Dungeon Strata | Planned |
 
 ---
@@ -27,20 +27,20 @@ Living checklist of what's done and what's coming next for **Slime Knight Advent
 ---
 
 ## Milestone 2 — Combat & Slime Core Loop
-**Status:** Next
+**Status:** Done
 
-- [ ] 4-slime party data model with Front / Back rows and starter jobs (**Bulwark**, **Striker**, **Weaver**, **Mender**)
-- [ ] Step-based Danger Meter and transition from exploration into combat (random encounters + FOE contact)
-- [ ] Pure-Go round-based combat engine with Elemental Weakness / Break / extra-action bonuses
-- [ ] 2–3 Stratum 1 enemies plus the patrolling Root Stalker FOE battle
-- [ ] Slime Core Essence equipping (affinity shifts and passive traits)
-- [ ] Rechargeable `System Override` party skill gauge
-- [ ] Bottom Party HUD bar during exploration (HP/MP, row, active Essence)
+- [x] 4-slime party data model with Front / Back rows and starter jobs (**Bulwark**, **Striker**, **Weaver**, **Mender**)
+- [x] Step-based Danger Meter and transition from exploration into combat (random encounters + FOE contact)
+- [x] Pure-Go round-based combat engine with Elemental Weakness / Break / "1 More" bonus actions (once per slime per round)
+- [x] 3 Stratum 1 enemies (*Moss Sporeling*, *Gloom Mite*, *Thorn Hopper*) plus the patrolling *Root Stalker* FOE battle
+- [x] Slime Core Essence equipping via quick Field Party Menu (`Tab` / `I`), affinity shifts, stat bonuses, and enemy drops
+- [x] Expandable, categorized `System Override` ultimates (*Luminous Lance*, *Aegis Protocol*, *Emergency Warp*)
+- [x] Bottom 4-slime Party Strip + Danger Meter HUD and procedural combat SFX + Victory / Game Over retry flow
 
 ---
 
 ## Milestone 3 — Slime Village Hub & Vertical Slice
-**Status:** Planned
+**Status:** Next
 
 - [ ] Slime Village hub screen and navigation back/forth with the dungeon
 - [ ] Guild roster (manage the protagonist + 3 recruitable/customizable villager slimes and formations)

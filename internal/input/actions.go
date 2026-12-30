@@ -15,6 +15,8 @@ const (
 	ActionConfirm
 	ActionCancel
 	ActionToggleMute
+	ActionMenu
+	ActionSwapRow
 )
 
 // Controller wraps ebitengine-input with the game's default logical action bindings.
@@ -40,6 +42,8 @@ func NewController() *Controller {
 		ActionConfirm:      {ein.KeyEnter, ein.KeySpace},
 		ActionCancel:       {ein.KeyEscape, ein.KeyBackspace},
 		ActionToggleMute:   {ein.KeyM},
+		ActionMenu:         {ein.KeyTab, ein.KeyI},
+		ActionSwapRow:      {ein.KeyR},
 	}
 
 	c.handler = c.system.NewHandler(0, keymap)

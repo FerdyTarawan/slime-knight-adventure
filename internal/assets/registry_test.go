@@ -12,6 +12,9 @@ func TestRegistryProceduralTextures(t *testing.T) {
 		"shortcut_wall",
 		"stairs_tile",
 		"foe_root_stalker",
+		"enemy_moss_sporeling",
+		"enemy_gloom_mite",
+		"enemy_thorn_hopper",
 	}
 
 	for _, id := range ids {

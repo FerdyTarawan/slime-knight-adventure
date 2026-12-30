@@ -1,0 +1,89 @@
+{
+  "enemies": [
+    {
+      "id": "moss_sporeling",
+      "name": "Moss Sporeling",
+      "sprite": "enemy_moss_sporeling",
+      "maxHP": 34,
+      "atk": 11,
+      "def": 6,
+      "agi": 7,
+      "xp": 16,
+      "dropEssence": "moss_shell",
+      "dropChance": 0.45,
+      "attackElement": "physical",
+      "affinities": {
+        "fire": "weak",
+        "physical": "resist"
+      }
+    },
+    {
+      "id": "gloom_mite",
+      "name": "Gloom Mite",
+      "sprite": "enemy_gloom_mite",
+      "maxHP": 28,
+      "atk": 12,
+      "def": 5,
+      "agi": 11,
+      "xp": 18,
+      "dropEssence": "gloom_wisp",
+      "dropChance": 0.40,
+      "attackElement": "chaos",
+      "affinities": {
+        "light": "weak",
+        "chaos": "resist"
+      }
+    },
+    {
+      "id": "thorn_hopper",
+      "name": "Thorn Hopper",
+      "sprite": "enemy_thorn_hopper",
+      "maxHP": 32,
+      "atk": 13,
+      "def": 5,
+      "agi": 12,
+      "xp": 19,
+      "dropEssence": "spark_gel",
+      "dropChance": 0.35,
+      "attackElement": "lightning",
+      "affinities": {
+        "ice": "weak",
+        "lightning": "resist"
+      }
+    },
+    {
+      "id": "foe_root_stalker",
+      "name": "Root Stalker",
+      "sprite": "foe_root_stalker",
+      "isFOE": true,
+      "maxHP": 125,
+      "atk": 20,
+      "def": 10,
+      "agi": 10,
+      "xp": 75,
+      "dropEssence": "stalker_heart",
+      "dropChance": 1.0,
+      "attackElement": "chaos",
+      "affinities": {
+        "fire": "weak",
+        "light": "weak",
+        "physical": "resist",
+        "chaos": "resist"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "s1_spores",
+      "enemies": ["moss_sporeling", "moss_sporeling"]
+    },
+    {
+      "id": "s1_mixed",
+      "enemies": ["moss_sporeling", "gloom_mite"]
+    },
+    {
+      "id": "s1_ambush",
+      "enemies": ["thorn_hopper", "gloom_mite"]
+    }
+  ]
+}

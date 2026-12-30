@@ -109,13 +109,15 @@ Because slimes are gelatinous, adaptable creatures, each slime has a **Slime Cor
 
 ## 6. Combat System
 
-### Menu-Driven Round-Based Combat with Weakness / Break
-- **Round Structure:** At the start of each round, the player selects actions for all 4 slimes (`Attack`, `Skill`, `Guard`, `Item`, `Swap Row`, `Flee`, plus `System Override` when charged). Actions then resolve in **Agility/Speed order** across all allies and enemies.
-- **Elemental Weakness & Break System (*SMT / Persona* inspired):**
-  - Core Elements: **Physical (Slash/Bash)**, **Fire**, **Ice**, **Lightning**, **Light**, **Chaos**.
-  - **Exploiting a Weakness** deals bonus damage (`1.5x`), builds/triggers a **Break** (staggering the target or stripping guard), and grants an **Extra Action / Press Bonus** (e.g., an immediate follow-up turn or bonus Action Point for the squad).
-  - **Resisted / Nullified / Absorbed** hits penalize momentum (losing bonus actions or empowering enemies), making **Slime Core Essence** prep crucial before boss and FOE fights.
-- **System Override:** A shared party gauge charged by exploiting weaknesses and surviving turns. When full, the player can invoke `[SYSTEM]` for an instant priority effect (e.g., party-wide Light Barrier, emergency cleanse/heal, or guaranteed escape from a deadly FOE)—secretly channeled by the Angel.
+### Combat System (Milestone 2 Rules)
+- **Round Structure:** At the start of each round, the player selects actions for all living slimes (`Attack`, `Skill`, `Guard`, `Swap Row`, `Flee`, plus `System Override` when charged to `100%`). Actions then resolve in **Agility/Speed order** across all allies and enemies.
+- **Row Rules (*Etrian Odyssey* style):** Melee attacks deal and take `100%` damage in Front and `50%` in Back (enemies prefer targeting Front). Ranged and Magic skills ignore row penalties.
+- **Elemental Weakness, Break & "1 More":**
+  - Core Elements: **Physical**, **Fire**, **Ice**, **Lightning**, **Light**, **Chaos**.
+  - **Exploiting a Weakness** deals `1.5×` damage, applies **Broken** (staggering the target so it skips its next action and takes increased damage), logs the affinity in `[SYSTEM]`, and immediately pauses to grant that slime **1 Bonus Action ("1 More")** (capped at once per slime per round).
+  - **Resisted / Nullified / Absorbed** hits reduce / negate / heal damage and dampen `System Override` charge.
+- **Expandable `System Override`:** A shared party gauge charged by exploiting weaknesses and surviving turns. When at `100%`, the player chooses an instant-priority ultimate organized by category (**Offensive**, **Defensive**, **Utility**). Milestone 2 ships with *Luminous Lance* (Offensive), *Aegis Protocol* (Defensive), and *Emergency Warp* (Utility), loaded from `assets/data/overrides.json` so more can be added later.
+- **Field Party / Essence Menu:** During exploration, press `Tab` or `I` to swap Front/Back rows and equip purified **Slime Essences** dropped by battles and FOEs.
 
 ---
 
